@@ -16,7 +16,9 @@ A device is a slave unit that can be used as an I/O unit. All the devices are re
 
 ### The device's objects ###
 
-The device's objects are used to read external or internal device data and also control the device's operation or output to the external world. These objects also must contain information about themselves that can be retrieved by the master at will (typically when a new device is detected in the bus)
+The device's objects are used to read external or internal device data and also control the device's operation or output to the external world. These objects also must contain information about themselves that can be retrieved by the master at will (typically when a new device is detected in the bus).
+
+Complete documentation on the object structure is provided in the device software stack page.
 
 ## Communications structure ##
 
