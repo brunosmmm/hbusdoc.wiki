@@ -158,3 +158,52 @@ This objects are a sequence of bytes with no maximum size defined. It is possibl
 
 ## Invisible Objects ##
 
+Invisible objects are those that are present and are declared as a normal device object and are accessible to the master but must be abstracted out at the system user's viewpoint.
+
+These objects do not have identifiers or data type information, and should be used to transfer extended object information such as valid data limits or other.
+
+### Invisible object declaration ###
+
+The extended information is stored as a string, using the _objectDescString_ field. The syntax is extremely simple:
+
+```
+n:FIELD
+```
+
+Where field  is one of the following identifiers:
+
+| Field | Use   |
+|:----- | :---- |
+| MIN   | Specifies a maximum valid value for an object |
+| MAX   | Specifies a minimum valid value for an object |
+| UNIT  | Attributes an measure unit for an object's value |
+| STR   | Attributes a string to an object |
+| USR   | User data |
+| PUBKEY | Device's public key when reverse authentication is supported. Must be associated to object 0 |
+
+### Usage example ###
+
+A sample device object declaration is shown:
+
+```c
+const HBUSOBJ X_VALUE = {{HBUSOBJ_WRITE|HBUSOBJ_READ|HBUSOBJ_DTYPE_UINT,2,0x00,12,"X VALUE"},0x00,READ_X,WRITE_X};
+```
+
+Suppose this object has a valid value range. One uses two invisible objects to set this range:
+
+```c
+const word MIN_VALUE = 0x0010;
+const word MAX_VALUE = 0xF000;
+
+const HBUSOBJ X_VALUE_MIN = {{HBUSOBJ_READ|HBUSOBJ_HIDDEN,2,0x00,5,"1:MIN"},
+				(byte*)&MIN_VALUE,0x00,0x00};
+
+const HBUSOBJ X_VALUE_MAX = {{HBUSOBJ_READ|HBUSOBJ_HIDDEN,2,0x00,5,"1:MAX"},
+				(byte*)&MAX_VALUE,0x00,0x00};
+```
+
+When the master queries information about the device's objects it will be aware of the possible value range for this data.
+
+ 
+
+

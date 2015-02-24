@@ -72,5 +72,7 @@ Command list:
 | KEYSET       | 0xA0      | Master's public key | Broadcasts master PUBKEY to a device
 | KEYRESET     | 0xA1      | Master authentication block | Resets master PUBKEY for a device |
 
+
+
    
 
