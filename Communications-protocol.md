@@ -54,6 +54,23 @@ Command list:
 
 | Command name | Byte value | Parameters | Description |
 | :----------- | :--------- | :--------- | :---------- |
-| SETCH        | 0x01       | Object's address and size in bytes | Writes in a device object if there is write permissions |
+| SETCH        | 0x01       | Object's address and size in bytes | Writes in a device object if there are write permissions |
+| GETCH        | 0x04       | Object's address | Reads the value from a device object if there are read permissions |
+| RESPONSE     | 0x10       | Source object address and size in bytes | Sends the value of object requested |
+| SEARCH       | 0x03      |  None      | Initiates device enumeration or pings a previously enumerated device |
+| ACK          | 0x06      | None | Acknowledges a previous communication |
+| ERROR        | 0x20      | Error code | Optional command for error code return |
+| QUERY        | 0x07      | Object address | Requests object information |
+| QUERY_EP     | 0x11      | Endpoint address | Requests endpoint information |
+| QUERY_INT    | 0x12      | Interrupt address | Requests interrupt information |
+| QUERY_RESP   | 0x08      | Source object address | Returns object, endpoint and interrupt information requested |
+| STREAMW      | 0x40      | Endpoint address and block size | Writes to endpoint if there are write permissions |
+| STREAMR      | 0x41      | Endpoint address  | Reads from endpoint if there are read permissions |
+| BUSLOCK      | 0xF0      | None   | Locks bus traffic between two devices |
+| BUSUNLOCK    | 0xF1      | None   | Unlocks (frees) bus |
+| SOFTRESET    | 0xF2      | Master authentication block | Induces a soft-reset in a device |
+| KEYSET       | 0xA0      | Master's public key | Broadcasts master PUBKEY to a device
+| KEYRESET     | 0xA1      | Master authentication block | Resets master PUBKEY for a device |
 
+   
 
