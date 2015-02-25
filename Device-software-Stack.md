@@ -1,4 +1,3 @@
-# Device software stack #
 
 All HBUS devices are required to run a software stack that provides minimal functions that does the following:
 
@@ -7,7 +6,7 @@ All HBUS devices are required to run a software stack that provides minimal func
 * Manages interrupts
 * Supports other optional features
 
-## Device Objects ##
+# Device Objects #
 
 The device objects are data structures that provide an interface to data being manipulated by the bus master. Each of these objects have a 1-byte address (0-255).
 
@@ -65,11 +64,11 @@ The possible flags for an object are:
 | HBUSOBJ_CRYPTO | 0x04 | Value data must be encrypted when transmitting |
 | HBUSOBJ_HIDDEN | 0x08 | Object is not visible to final used |
 
-## Special objects ##
+# Special objects #
 
 There are some objects in the device's object directory that have special purposes. Their support is mandatory.
 
-### Object zero ###
+## Object zero ##
 
 This object always resides at the address 0 and points to a special structure that describes the device itself. This must be a read-only object. In this case, the _objectData_ field must point to a structure of type ***HBUSOBJLISTINFO*** which is seen below:
 
@@ -105,13 +104,13 @@ The _slaveCapabilities_ field exposes which of a number of optional features spe
 | 0x10 | Device has microcode support |
 | 0x20 | Device has reverse auth support (device auth) |
 
-### The broadcast object ###
+## The broadcast object ##
 
 This is another special object that resides on address 255. This is not a declared object but the HBUS communication stack watches for writes on this object.
 
 The master can use this object to periodically broadcast messages to all devices (sync messages for example). The actual contents are identified by a subclass which is defined by the first two data bytes issued. The first 128 (0-128) subclasses are reserved to the HBUS specification. All others are free for implementation by stack users.
 
-## Object data types ## 
+# Object data types #
 
 Data types help the master on how to parse values read from the device's objects. There are four major data types:
 
@@ -124,11 +123,11 @@ Data types help the master on how to parse values read from the device's objects
 
 The secondary data type information will tell the master how to parse:
 
-### Integer type ###
+## Integer type ##
 
 This type does not have any secondary information. Integers are parsed as a default 4 byte signed integer.
 
-### Unsigned integer type ###
+## Unsigned integer type ##
 
 If there are no flags present, then this is parsed as an unsigned integer. The possible flags are:
 
@@ -140,11 +139,11 @@ If there are no flags present, then this is parsed as an unsigned integer. The p
 | HBUSOBJ_DTYPE_UINT_TIME  |  Data is a temporal value in HBUS standard time format |
 | HBUSOBJ_DTYPE_UINT_DATE  | Data is a date value in HBUS standard date format |
 
-### Fixed point type ###
+## Fixed point type ##
 
 This is parsed as a signed integer. The secondary type information contains the dot position (offset).
 
-### Byte string type ###
+## Byte string type ##
 
 This objects are a sequence of bytes with no maximum size defined. It is possible to parse this kind of values as follows, depending on the present flags:
 
@@ -162,7 +161,7 @@ Invisible objects are those that are present and are declared as a normal device
 
 These objects do not have identifiers or data type information, and should be used to transfer extended object information such as valid data limits or other.
 
-### Invisible object declaration ###
+## Invisible object declaration ##
 
 The extended information is stored as a string, using the _objectDescString_ field. The syntax is extremely simple:
 
@@ -181,7 +180,7 @@ Where field  is one of the following identifiers:
 | USR   | User data |
 | PUBKEY | Device's public key when reverse authentication is supported. Must be associated to object 0 |
 
-### Usage example ###
+## Usage example ##
 
 A sample device object declaration is shown:
 
@@ -203,7 +202,3 @@ const HBUSOBJ X_VALUE_MAX = {{HBUSOBJ_READ|HBUSOBJ_HIDDEN,2,0x00,5,"1:MAX"},
 ```
 
 When the master queries information about the device's objects it will be aware of the possible value range for this data.
-
- 
-
-

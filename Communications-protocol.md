@@ -103,7 +103,3 @@ The guard interval is a necessary element to prevent addressing collisions. Once
 
 When one of the devices issues a **BUSLOCK**, the next ones present must wait until the bus is free to generate and wait for a new guard interval. This assures that all devices present can successfully get enumerated sequentially, without collisions.
 
-
-
-   
-
