@@ -1,4 +1,4 @@
-# The communications protocol #
+# Structure and organization #
 
 HBUS defines a communication protocol for communication between one master and a number of slaves, which are called _devices_ in the project terminology.
 
@@ -20,13 +20,13 @@ The device's objects are used to read external or internal device data and also 
 
 Complete documentation on the object structure is provided in the device software stack page.
 
-## Communications structure ##
-
 ### Device address ###
 
 All devices are assigned an address number made of two fields (each one a byte): the bus number (0-31) and the device's number in it's corresponding bus (0-31).
 
-### HBUS packet ###
+# Communications protocol #
+
+## HBUS packet ##
 
 All communications are done via packets sent between master and devices. The structure of a packet is seen:
 
@@ -46,7 +46,7 @@ Where:
 | STP   | Terminator   (0xFF)      |
 
 
-### HBUS commands ###
+## HBUS commands ##
 
 There is a number of commands available for communication between the devices. Each command is identified by a single byte. Depending on the command, there may be parameters to be passed in the same packet.
 
@@ -71,6 +71,37 @@ Command list:
 | SOFTRESET    | 0xF2      | Master authentication block | Induces a soft-reset in a device |
 | KEYSET       | 0xA0      | Master's public key | Broadcasts master PUBKEY to a device
 | KEYRESET     | 0xA1      | Master authentication block | Resets master PUBKEY for a device |
+
+## Device enumeration ##
+
+At all times, all devices must be _enumerated_, meaning that each device has been assigned an address and has acknowledged it correctly, making it ready to operate correctly.
+
+After a powr cycle, the device has no address and must wait for the master to issue an address to it. This process consists of several steps which are detailed next.
+
+### The broadcast address ###
+
+As detailed before, the address #255 is a reserved address. All devices listen for communications issued on this bus address. When a device boots up it assumes the address #255 temporarily.
+
+### Enumeration phases ###
+
+Enumeration of a device consists of several steps, in order:
+
+* The device boots up and waits for communications on address #255.
+* The master starts the enumeration procedure by issuing a **SEARCH** command using the broadcast address as target address.
+* The device waits for a guard interval (few milliseconds typically). This period is determined randomly.
+* After this guard interval, the device issues a **BUSLOCK** command targeting the master. The bus is locked for traffic between this master-device pair only. The device waits for the master.
+* The master issues a **GETCH** command, requesting the device's object zero, in order to obtain information about the device's capabilities.
+* Device responds to the previous command, sending object contents.
+* If the device has auth support, the master issues a **KEYSET** command targeting the address that the device must assume.
+* If the device doesn't have auth support, the master issues a **SEARCH** command targeting the address that the device must assume.
+* The device accepts the previous command and assumes the address that it was sent to as its new bus address.
+* The device completes the cycle by issuing a **BUSUNLOCK** command.
+
+### The guard interval ###
+
+The guard interval is a necessary element to prevent addressing collisions. Once two devices generate two different guard intervals, it is guaranteed that they will not try to start the enumeration process simultaneously.
+
+When one of the devices issues a **BUSLOCK**, the next ones present must wait until the bus is free to generate and wait for a new guard interval. This assures that all devices present can successfully get enumerated sequentially, without collisions.
 
 
 
