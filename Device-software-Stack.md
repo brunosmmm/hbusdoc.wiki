@@ -185,20 +185,33 @@ Where field  is one of the following identifiers:
 A sample device object declaration is shown:
 
 ```c
-const HBUSOBJ X_VALUE = {{HBUSOBJ_WRITE|HBUSOBJ_READ|HBUSOBJ_DTYPE_UINT,2,0x00,12,"X VALUE"},0x00,READ_X,WRITE_X};
+const HBUSOBJ X_VAL = {
+                       {HBUSOBJ_WRITE|HBUSOBJ_READ|HBUSOBJ_DTYPE_UINT,2,0x00,12,"X VALUE"},
+					   0x00,
+					   READ_X,
+					   WRITE_X
+				      };
 ```
 
 Suppose this object has a valid value range. One uses two invisible objects to set this range:
 
 ```c
-const word MIN_VALUE = 0x0010;
-const word MAX_VALUE = 0xF000;
+const word MIN_VAL = 0x0010;
+const word MAX_VAL = 0xF000;
 
-const HBUSOBJ X_VALUE_MIN = {{HBUSOBJ_READ|HBUSOBJ_HIDDEN,2,0x00,5,"1:MIN"},
-				(byte*)&MIN_VALUE,0x00,0x00};
+const HBUSOBJ X_VAL_MIN = {
+                           {HBUSOBJ_READ|HBUSOBJ_HIDDEN,2,0x00,5,"1:MIN"},
+				           (byte*)&MIN_VALUE,
+						   0x00,
+						   0x00
+					      };
 
-const HBUSOBJ X_VALUE_MAX = {{HBUSOBJ_READ|HBUSOBJ_HIDDEN,2,0x00,5,"1:MAX"},
-				(byte*)&MAX_VALUE,0x00,0x00};
+const HBUSOBJ X_VAL_MAX = {
+                           {HBUSOBJ_READ|HBUSOBJ_HIDDEN,2,0x00,5,"1:MAX"},
+				           (byte*)&MAX_VALUE,
+						   0x00,
+						   0x00
+					      };
 ```
 
 When the master queries information about the device's objects it will be aware of the possible value range for this data.
