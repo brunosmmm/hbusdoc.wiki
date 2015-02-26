@@ -6,6 +6,8 @@ All HBUS devices are required to run a software stack that provides minimal func
 * Manages interrupts
 * Supports other optional features
 
+![](https://raw.githubusercontent.com/brunosmmm/hbusdoc/master/media/hbusdevice.png)
+
 # Device Objects #
 
 The device objects are data structures that provide an interface to data being manipulated by the bus master. Each of these objects have a 1-byte address (0-255).
