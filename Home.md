@@ -2,6 +2,6 @@
 
 #HBUS documentation wiki#
 
-A quick reference to HBUS standards
+A quick reference to HBUS standards. The full documentation including source code is available at this repository (<https://github.com/brunosmmm/hbusdoc>).
 
 
