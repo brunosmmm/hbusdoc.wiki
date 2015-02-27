@@ -64,7 +64,7 @@ The possible flags for an object are:
 | HBUSOBJ_READ | 0x01 | Read permission |
 | HBUSOBJ_WRITE | 0x02 | Write permission |
 | HBUSOBJ_CRYPTO | 0x04 | Value data must be encrypted when transmitting |
-| HBUSOBJ_HIDDEN | 0x08 | Object is not visible to final used |
+| HBUSOBJ_HIDDEN | 0x08 | Object is not visible to final user |
 
 # Special objects #
 
